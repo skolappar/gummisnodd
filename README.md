@@ -1,5 +1,34 @@
 # Gummisnodd
 
+Gummisnodd is a learning app for children on [Skolappar](https://www.skolappar.org).
+
+## Play it
+
+**https://gummisnodd.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
+In the catalogue: https://www.skolappar.org/app/gummisnodd
+
+> Bollen studsar ner mot gummisnodden som två par ben håller. Precis när bollen slår i snodden ska fötterna stå in i bandet eller utanför — in eller ut, i takt, medan snodden höjs från anklarna till knäna. Klassisk skolgårdslek, svensk röst, inget att förlora.
+
+## About Skolappar
+
+[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
+children, made by parents who build apps for their own children with their AI agents. The apps are open
+source: free to play, free to share and free to build on.
+
+## Build your own
+
+Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
+build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+
+Publish the app wherever you like:
+
+- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
+  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
+  pictures in Skolappar's style and AI of its own.
+- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+
+## About this app
+
 En klassisk skolgårdslek för barn 4–7 år. En boll studsar ner mot gummisnodden
 som två par ben håller: **i samma ögonblick bollen slår i snodden ska fötterna
 stå in i bandet eller utanför det** — in eller ut, i takt, medan snodden höjs
@@ -85,3 +114,7 @@ halsen; "trassel"; miss = nästa barns tur); Lojo museums traditionskort
 Innehållet är AI-skrivet när spelet byggdes och ligger färdigt i appen. Inget skickas till
 någon AI när barnet spelar, inget barns data lämnar enheten, och barnet kan inte få ett
 oväntat svar. Inga konton, ingen reklam, ingen tidspress, inga förlusttillstånd.
+
+## License
+
+MIT – free to use, share and change. See [LICENSE](LICENSE).
