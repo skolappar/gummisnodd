@@ -114,7 +114,8 @@ function layout() {
   let bw = Math.min((W - 2 * pad - gapK) / 2, Math.max(96, Math.min(H * 0.30, W * 0.46)));
   bw = Math.max(84, bw);
   const bh = bw;
-  const by = H - botPad - bh;
+  // a phone: the buttons span the width, so they stand above the voice credit and the footer links
+  const by = H - botPad - bh - (W / 2 + bw + gapK / 2 > W - 140 ? 40 : 0);
   const x0 = W / 2 - (bw * 2 + gapK) / 2;
   LAY.knappar = [
     { move: 'in', x: x0, y: by, w: bw, h: bh },
@@ -721,16 +722,21 @@ function drawHud() {
     const starsLeft = st.x - r - (RUNDOR - 1) * gap - r - 8;
     const left = sp.x + sp.r + 10, room = starsLeft - left;
     let size = Math.max(12, Math.min(Math.min(W, H) * 0.034, 23));
-    while (size > 11 && measure(G.msg, size) + size * 1.3 > room) size -= 1;
-    const w = measure(G.msg, size) + size * 1.3;
-    if (room > 90) {
+    while (size > 13 && measure(G.msg, size) + size * 1.3 > room) size -= 1;
+    let w = measure(G.msg, size) + size * 1.3;
+    if (room > 90 && w <= room) {
       const x = left + room / 2;
       ctx.fillStyle = COL.hud;
       rr(x - w / 2, st.y - size * 0.95, w, size * 1.9, size);
       ctx.fill();
       text(G.msg, x, st.y, size, COL.ink, 700);
     } else {
-      const y2 = LAY.topPad + LAY.chips.chip * 1.35 + size * 1.2;
+      // too long for the bar between the speaker and the stars (a phone): its own line below it
+      while (size > 11 && measure(G.msg, size) + size * 1.3 > W - 16) size -= 1;
+      w = measure(G.msg, size) + size * 1.3;
+      const rIgen = Math.max(32, Math.min(W, H) * 0.058);   // below "Spela igen" on the free-play screen
+      const y2 = G.mode === 'fest' ? LAY.chips.y + rIgen * 1.42 + Math.max(12, rIgen * 0.52) + size * 1.4
+        : LAY.topPad + LAY.chips.chip * 1.35 + size * 1.2;
       ctx.fillStyle = COL.hud;
       rr(W / 2 - w / 2, y2 - size * 0.95, w, size * 1.9, size);
       ctx.fill();
