@@ -146,7 +146,7 @@ function layout() {
   LAY.speaker = { r: hr, x: 88 + hr + 6, y: topPad * 0.42 };
   LAY.stars = { x: W - 16, y: topPad * 0.42, r: Math.max(8, Math.min(14, Math.min(W, H) * 0.019)) };
 
-  const kW = Math.max(66, Math.min(W, H) * 0.155);
+  const kW = Math.max(84, Math.min(W, H) * 0.155);   // Skolappar's guide: a clear size for the youngest
   LAY.kotten = { x: Math.max(kW * 0.52 + 4, W * 0.125), y: groundY, w: kW };
 
   const br = Math.max(34, Math.min(W, H) * 0.070);
